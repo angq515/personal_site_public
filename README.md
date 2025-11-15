@@ -1,32 +1,43 @@
-# Personal Site Monorepo
+# Lumen Atelier · Personal Site Monorepo
 
-A modern personal site template for a small creative studio. This repository holds the Next.js frontend that is live today and the upcoming FastAPI backend that will power contact forms and interactive demos.
+A public-ready template for a calm, lightweight web studio. The live inspiration for this repo is available at [gobyteflow.com](https://gobyteflow.com/), which showcases the same layout, typography, and motion cues in production.
 
-## Tech Stack
+## Visual Overview
 
-- Next.js 16 (App Router) with React 19 and TypeScript
-- Tailwind CSS with shadcn/ui component primitives
-- pnpm for frontend dependency management
-- Python 3.11+ managed with uv; FastAPI service planned
+| Home (hero, stats, CTA) | Projects (card grid) |
+| --- | --- |
+| ![Homepage preview](docs/screenshots/home.png) | ![Projects page preview](docs/screenshots/projects.png) |
+
+The screenshots above were captured from the reference site so GitHub visitors can immediately see the aesthetic before cloning.
+
+## Highlights
+
+- **Next.js 16 + React 19** with App Router, Server Components, and shadcn/ui primitives.
+- **Content-first editing** via TypeScript files in `frontend/content`, no CMS required.
+- **Studio voice** baked into navigation, hero copy, about, experience, and project cards.
+- **Future-friendly backend** scaffold planned with FastAPI + uv once contact/automation endpoints are ready.
 
 ## Repository Layout
 
 ```
-personal_site/
-├─ frontend/         # Next.js application
-├─ backend/          # FastAPI service (scaffold coming soon)
-├─ main.py           # Scratch Python entry point
-├─ pyproject.toml    # uv-managed Python dependencies
-└─ AI-Instruction.md # Build plan and architecture notes
+personal_site_public/
+├─ frontend/           # Next.js application (Lumen Atelier site)
+├─ backend/            # FastAPI service (scaffold coming soon)
+├─ docs/screenshots/   # README imagery generated from gobyteflow.com
+├─ main.py             # Scratch Python entry point
+├─ pyproject.toml      # uv-managed Python dependencies
+└─ README.md           # You are here
 ```
 
-## Prerequisites
+## Getting Started
+
+### Prerequisites
 
 - Node.js ≥ 20.9
-- pnpm ≥ 9 (or npm if you must, but the lockfile targets pnpm)
-- Python ≥ 3.11 with uv (`pip install uv` or see https://github.com/astral-sh/uv#installation)
+- pnpm ≥ 9 (recommended; npm works but the lockfile targets pnpm)
+- Python ≥ 3.11 with [uv](https://github.com/astral-sh/uv#installation) for backend tooling
 
-## Frontend Quick Start
+### Frontend Quick Start
 
 ```bash
 cd frontend
@@ -34,21 +45,28 @@ pnpm install
 pnpm dev
 ```
 
-Additional scripts:
+Useful scripts:
 
 - `pnpm build` – generate a production bundle
 - `pnpm start` – serve the production build locally
 - `pnpm lint` – run ESLint across the project
+- `pnpm cf:build` – build with `@cloudflare/next-on-pages`
 
-### Updating Site Content
+### Editing Content
 
-- All marketing copy, skill tags, project cards, and navigation details live in `frontend/content/`.
-- Each file maps to a page or shared region (`home.ts`, `about.ts`, `projects.ts`, `contact.ts`, `navigation.ts`, `footer.ts`, etc.).
-- Edit these TypeScript files to customise text or links. Components import the content directly, so changes reload instantly when `pnpm dev` is running.
+All copy, nav links, project cards, and footer details live in `frontend/content/`. Each file mirrors a section:
 
-## Python / Backend Setup
+- `home.ts` – hero, stats, featured cards
+- `about.ts` – studio bio and skill tags
+- `experience.ts` – timeline cards
+- `projects.ts` – showcase cards
+- `navigation.ts` + `footer.ts` – shared chrome
 
-The backend service code will live in `backend/`. Until it is scaffolded you can still prepare the environment with uv:
+Update the strings, links, or tech stacks and the UI reflects the changes instantly while `pnpm dev` runs.
+
+## Backend Preview
+
+The FastAPI service will land in `backend/`. You can still prepare the environment today:
 
 ```bash
 uv venv
@@ -57,15 +75,24 @@ uv sync
 uv run main.py
 ```
 
-Once the FastAPI app is added, expect to run a command such as `uv run fastapi dev` to boot the API at `http://localhost:8000`.
+Once the API surfaces (contact form, automation hooks, etc.), expect a command such as:
+
+```bash
+uv run fastapi dev
+```
 
 ## Deployment
 
-- Frontend: deploy `frontend/` to Vercel or any Node-compatible platform (`pnpm build` as part of the pipeline).
-- Backend: deploy the FastAPI service (once available) to a Python host such as Fly.io, Railway, or Azure.
+- **Frontend:** deploy `frontend/` to Vercel or any Node-compatible host (ensure `pnpm build` runs in CI).
+- **Backend:** once available, push the FastAPI service to Fly.io, Railway, Azure, or any uv-friendly Python platform.
 
-## Contributing & Next Steps
+## Inspiration & Credits
 
-- Scaffold the `backend/` FastAPI project with uv-managed dependencies.
-- Flesh out the Next.js routes for `/projects`, `/blog`, `/contact`, and `/ai-demo`.
-- Add CI (lint, typecheck, tests) once both halves are in place.
+- Visual system, layout, and copy tone follow the public example at [gobyteflow.com](https://gobyteflow.com/).
+- Screenshots in `docs/screenshots/` were generated from that site so visitors get an immediate preview.
+
+## Roadmap
+
+- [ ] Scaffold the FastAPI backend endpoints.
+- [ ] Flesh out `/blog`, `/contact`, and `/ai-demo` routes with real data sources.
+- [ ] Add CI for linting, type-checking, and Playwright smoke snaps.
