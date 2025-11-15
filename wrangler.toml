@@ -1,0 +1,7 @@
+name = "personal-site-frontend"
+pages_build_output_dir = ".open-next/pages"
+compatibility_date = "2025-11-13"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+NEXT_PUBLIC_API_BASE_URL = "https://api.example.com" # optional
