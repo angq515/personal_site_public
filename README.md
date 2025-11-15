@@ -1,4 +1,4 @@
-# Lumen Atelier · Personal Site Monorepo
+# Personal Site Monorepo
 
 A public-ready template for a calm, lightweight web studio. The live inspiration for this repo is available at [gobyteflow.com](https://gobyteflow.com/), which showcases the same layout, typography, and motion cues in production.
 
@@ -21,7 +21,7 @@ The screenshots above were captured from the reference site so GitHub visitors c
 
 ```
 personal_site_public/
-├─ frontend/           # Next.js application (Lumen Atelier site)
+├─ frontend/           # Next.js application (site)
 ├─ backend/            # FastAPI service (scaffold coming soon)
 ├─ docs/screenshots/   # README imagery generated from gobyteflow.com
 ├─ main.py             # Scratch Python entry point
